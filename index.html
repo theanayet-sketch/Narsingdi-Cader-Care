@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Narsingdi Cader Care – Your Dream, Our Direction</title>
+<meta name="description" content="Bangladesh's leading admission coaching center.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --p:#0B3D91;--p2:#1565C0;--s:#1E88E5;--a:#FFC107;--ad:#FF8F00;
+  --w:#fff;--ow:#F8FAFF;--g1:#f1f5f9;--g2:#e2e8f0;--g4:#94a3b8;--g6:#475569;--g8:#1e293b;
+  --dark:#060D1F;--r:16px;--rl:24px;
+  --fd:'Outfit',sans-serif;--fb:'Poppins',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:#fff;color:var(--g8);overflow-x:hidden;}
+a{text-decoration:none;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s;}
+#loader.hide{opacity:0;pointer-events:none;}
+.ld-glow{position:absolute;width:min(400px,90vw);height:min(400px,90vw);background:radial-gradient(circle,rgba(11,61,145,.8),rgba(30,136,229,.3) 50%,transparent 70%);border-radius:50%;animation:gp 2s ease-in-out infinite;}
+@keyframes gp{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.ld-box{position:relative;z-index:2;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s;}
+.ld-box.show{opacity:1;transform:none;}
+.ld-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--p),var(--s));border-radius:20px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(30,136,229,.5);}
+.ld-icon svg{width:46px;height:46px;}
+.ld-brand{font-family:var(--fd);font-size:clamp(1.3rem,5vw,2rem);font-weight:800;color:#fff;}
+.ld-brand span{color:var(--a);}
+.ld-tag{font-size:clamp(.7rem,3vw,.85rem);color:rgba(255,255,255,.6);letter-spacing:3px;text-transform:uppercase;margin-top:8px;opacity:0;transition:opacity .6s .3s;}
+.ld-box.show .ld-tag{opacity:1;}
+.ld-bar{width:min(220px,70vw);height:3px;background:rgba(255,255,255,.1);border-radius:10px;margin:28px auto 0;overflow:hidden;}
+.ld-fill{height:100%;width:0;background:linear-gradient(to right,var(--s),var(--a));border-radius:10px;transition:width .05s linear;}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .35s;}
+#nav.solid{background:rgba(255,255,255,.97);backdrop-filter:blur(20px);box-shadow:0 2px 24px rgba(11,61,145,.1);}
+.nav-w{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 4%;max-width:1300px;margin:0 auto;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-ic{width:40px;height:40px;min-width:40px;background:linear-gradient(135deg,var(--p),var(--s));border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.nav-logo-ic svg{width:24px;height:24px;}
+.nav-logo-txt .b1{font-family:var(--fd);font-size:.92rem;font-weight:800;color:var(--p);display:block;line-height:1.1;}
+.nav-logo-txt .b2{font-size:.6rem;font-weight:500;color:var(--g4);text-transform:uppercase;letter-spacing:1px;display:block;}
+#nav.hero-nav .nav-logo-txt .b1{color:#fff;}
+#nav.hero-nav .nav-logo-txt .b2{color:rgba(255,255,255,.6);}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links a{font-size:.78rem;font-weight:500;color:var(--g8);padding:7px 11px;border-radius:8px;transition:all .2s;}
+#nav.hero-nav .nav-links a{color:rgba(255,255,255,.85);}
+.nav-links a:hover{background:rgba(30,136,229,.1);color:var(--s);}
+#nav.hero-nav .nav-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.nav-apply{padding:9px 20px;background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border-radius:50px;font-size:.8rem;font-weight:700;border:none;cursor:pointer;white-space:nowrap;transition:all .3s;}
+.nav-apply:hover{box-shadow:0 6px 20px rgba(11,61,145,.4);transform:translateY(-1px);}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.hbg span{display:block;width:22px;height:2px;border-radius:2px;background:var(--p);transition:.3s;}
+#nav.hero-nav .hbg span{background:#fff;}
+
+/* DRAWER */
+#drawer{position:fixed;inset:0;background:var(--dark);z-index:2000;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding:80px 32px 40px;}
+#drawer.open{transform:none;}
+.drw-close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.08);border:none;color:#fff;font-size:1.2rem;width:40px;height:40px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+#drawer a{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:rgba(255,255,255,.75);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);transition:color .2s;}
+#drawer a:hover{color:var(--a);}
+.drw-apply{margin-top:28px;padding:15px;background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;border-radius:14px;font-family:var(--fd);font-size:.95rem;font-weight:700;cursor:pointer;text-align:center;display:block;}
+
+/* HERO */
+#hero{min-height:100svh;background:linear-gradient(145deg,#040B1C 0%,#0B3D91 55%,#1565C0 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;padding-top:64px;}
+.hero-bg1{position:absolute;width:min(600px,100vw);height:min(600px,100vw);background:radial-gradient(circle,rgba(30,136,229,.22),transparent 70%);top:-20%;right:-15%;border-radius:50%;pointer-events:none;animation:drift 9s ease-in-out infinite;}
+.hero-bg2{position:absolute;width:min(400px,80vw);height:min(400px,80vw);background:radial-gradient(circle,rgba(255,193,7,.1),transparent 70%);bottom:-15%;left:-10%;border-radius:50%;pointer-events:none;animation:drift 12s ease-in-out infinite reverse;}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+.hero-inner{max-width:1300px;margin:0 auto;padding:36px 4% 52px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;flex:1;position:relative;z-index:1;}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.3);color:var(--a);padding:7px 16px;border-radius:50px;font-size:.72rem;font-weight:700;margin-bottom:18px;}
+.h-badge .dot{width:6px;height:6px;background:var(--a);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.h-title{font-family:var(--fd);font-size:clamp(2rem,4.2vw,3.6rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;}
+.h-title .grad{background:linear-gradient(135deg,var(--a),#FFD54F);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h-desc{font-size:clamp(.83rem,1.6vw,.95rem);color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:28px;}
+.h-btns{display:flex;flex-wrap:wrap;gap:10px;}
+.btn-gold{padding:13px 26px;background:linear-gradient(135deg,var(--a),#FFB300);color:#111;border:none;border-radius:50px;font-weight:700;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 6px 24px rgba(255,193,7,.38);transition:all .3s;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,193,7,.5);}
+.btn-outline{padding:12px 22px;background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.22);border-radius:50px;font-weight:600;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:7px;backdrop-filter:blur(8px);transition:all .3s;}
+.btn-outline:hover{background:rgba(255,255,255,.15);}
+.btn-wa{padding:12px 20px;background:rgba(37,211,102,.12);color:#25D366;border:1.5px solid rgba(37,211,102,.3);border-radius:50px;font-weight:600;font-size:.86rem;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .3s;}
+.btn-wa:hover{background:rgba(37,211,102,.22);}
+.h-visual{position:relative;display:flex;justify-content:center;}
+.h-card-main{background:rgba(255,255,255,.07);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:28px;width:100%;max-width:380px;position:relative;}
+.h-card-main .si{font-size:4.5rem;text-align:center;margin-bottom:14px;}
+.h-card-main .sn{font-family:var(--fd);font-size:1.1rem;font-weight:800;color:#fff;text-align:center;margin-bottom:6px;}
+.h-card-main .ss{font-size:.75rem;color:rgba(255,255,255,.5);text-align:center;margin-bottom:16px;}
+.h-tags-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.h-tag-pill{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);padding:5px 12px;border-radius:50px;font-size:.68rem;font-weight:600;}
+.h-tag-pill.gold{background:rgba(255,193,7,.15);color:#FFC107;}
+.sc{position:absolute;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;text-align:center;animation:floatY 3s ease-in-out infinite;}
+.sc1{top:-18px;left:-18px;animation-delay:0s;}
+.sc2{top:-18px;right:-18px;animation-delay:.7s;}
+.sc3{bottom:-18px;right:-10px;animation-delay:1.4s;}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sc .sn2{font-family:var(--fd);font-size:1.2rem;font-weight:800;color:var(--a);}
+.sc .sl{font-size:.62rem;color:rgba(255,255,255,.7);}
+.stats-bar{max-width:1300px;margin:0 auto;padding:0 4%;position:relative;z-index:1;}
+.stats-grid{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;margin-bottom:-36px;}
+.sg-item{padding:22px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.07);}
+.sg-item:last-child{border:none;}
+.sg-em{font-size:1.5rem;margin-bottom:5px;}
+.sg-num{font-family:var(--fd);font-size:1.5rem;font-weight:800;color:var(--a);line-height:1;}
+.sg-lbl{font-size:.68rem;font-weight:600;color:#fff;margin-top:3px;}
+.sg-sub{font-size:.6rem;color:rgba(255,255,255,.45);margin-top:2px;}
+
+/* SECTIONS */
+.sec{padding:84px 4%;}
+.sec-inner{max-width:1300px;margin:0 auto;}
+.sec-head{text-align:center;margin-bottom:48px;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--s);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:18px;height:2px;background:currentColor;border-radius:2px;}
+.sec-title{font-family:var(--fd);font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:800;color:var(--g8);line-height:1.15;}
+.sec-title .bl{color:var(--p);}
+.sec-title .ac{color:var(--ad);}
+.sec-desc{font-size:.88rem;color:var(--g6);line-height:1.75;max-width:500px;margin:10px auto 0;}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);}
+.rv.on{opacity:1;transform:none;}
+
+/* COURSES */
+#courses{background:var(--ow);padding-top:116px;}
+.c-hdr{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:36px;}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.c-card{background:#fff;border-radius:18px;padding:26px;border:1px solid var(--g2);transition:all .32s;position:relative;overflow:hidden;}
+.c-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--p),var(--s));transform:scaleX(0);transform-origin:left;transition:transform .32s;}
+.c-card:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(11,61,145,.11);}
+.c-card:hover::after{transform:scaleX(1);}
+.c-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;background:linear-gradient(135deg,rgba(11,61,145,.07),rgba(30,136,229,.07));}
+.cc2 .c-icon{background:linear-gradient(135deg,rgba(76,175,80,.09),rgba(139,195,74,.07));}
+.cc3 .c-icon{background:linear-gradient(135deg,rgba(156,39,176,.07),rgba(103,58,183,.07));}
+.cc4 .c-icon{background:linear-gradient(135deg,rgba(255,152,0,.09),rgba(255,87,34,.07));}
+.cc5 .c-icon{background:linear-gradient(135deg,rgba(0,150,136,.07),rgba(0,188,212,.07));}
+.cc6 .c-icon{background:linear-gradient(135deg,rgba(233,30,99,.07),rgba(244,67,54,.07));}
+.c-name{font-family:var(--fd);font-size:1rem;font-weight:700;color:var(--g8);margin-bottom:7px;}
+.c-desc{font-size:.78rem;color:var(--g6);line-height:1.65;margin-bottom:14px;}
+.c-meta{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.c-meta span{font-size:.7rem;font-weight:600;color:var(--g6);}
+.c-fee{font-family:var(--fd);font-size:1.15rem;font-weight:800;color:var(--p);margin-bottom:16px;}
+.c-fee small{font-size:.7rem;font-weight:400;color:var(--g4);}
+.btn-apply{display:inline-flex;align-items:center;gap:5px;padding:8px 18px;background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;border-radius:50px;font-size:.76rem;font-weight:700;cursor:pointer;transition:all .3s;}
+.btn-apply:hover{box-shadow:0 6px 18px rgba(11,61,145,.32);transform:translateX(3px);}
+.btn-viewall{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border:2px solid var(--p);color:var(--p);border-radius:50px;font-size:.8rem;font-weight:700;background:none;cursor:pointer;white-space:nowrap;transition:all .3s;}
+.btn-viewall:hover{background:var(--p);color:#fff;}
+
+/* MENTORS */
+.m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.m-card{background:#fff;border-radius:18px;padding:26px 18px;text-align:center;border:1px solid var(--g2);transition:all .32s;}
+.m-card:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(11,61,145,.1);}
+.m-av{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.6rem;font-weight:800;color:#fff;}
+.m-name{font-family:var(--fd);font-size:.94rem;font-weight:700;color:var(--g8);margin-bottom:3px;}
+.m-role{font-size:.72rem;font-weight:600;color:var(--s);margin-bottom:3px;}
+.m-exp{font-size:.68rem;color:var(--g4);margin-bottom:13px;}
+.m-soc{display:flex;justify-content:center;gap:7px;}
+.m-soc a{width:30px;height:30px;border-radius:8px;background:var(--g1);display:flex;align-items:center;justify-content:center;color:var(--g6);font-size:.72rem;font-weight:700;transition:all .25s;}
+.m-soc a:hover{background:var(--p);color:#fff;}
+
+/* SUCCESS */
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.s-card{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--g2);transition:all .32s;}
+.s-card:hover{transform:translateY(-4px);box-shadow:0 14px 44px rgba(11,61,145,.09);}
+.s-head{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
+.s-av{width:50px;height:50px;min-width:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.1rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--p),var(--s));}
+.s-info .sn{font-weight:700;font-size:.88rem;color:var(--g8);}
+.s-info .su{font-size:.7rem;font-weight:600;color:var(--s);margin-top:2px;}
+.s-stars{color:var(--a);font-size:.8rem;letter-spacing:2px;margin-bottom:9px;}
+.s-q{font-size:.78rem;color:var(--g6);line-height:1.7;font-style:italic;}
+.s-q::before{content:'"';font-size:1.3rem;color:var(--a);line-height:0;vertical-align:-.22em;margin-right:3px;}
+
+/* ACH */
+#ach{padding:0;}
+.ach-grid{display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(135deg,var(--p),#1565C0 50%,var(--s));}
+.ach-item{padding:44px 14px;text-align:center;border-right:1px solid rgba(255,255,255,.08);transition:background .3s;}
+.ach-item:last-child{border:none;}
+.ach-item:hover{background:rgba(255,255,255,.08);}
+.ach-em{font-size:1.9rem;display:block;margin-bottom:9px;}
+.ach-num{font-family:var(--fd);font-size:2.2rem;font-weight:900;color:var(--a);line-height:1;}
+.ach-suf{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--a);}
+.ach-lbl{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.8);margin-top:5px;text-transform:uppercase;letter-spacing:1px;}
+
+/* GALLERY */
+.g-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px;}
+.g-filters button{padding:6px 16px;border-radius:50px;border:2px solid var(--g2);background:#fff;color:var(--g6);font-size:.74rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:var(--fb);}
+.g-filters button.on,.g-filters button:hover{background:var(--p);color:#fff;border-color:var(--p);}
+.g-masonry{columns:4;column-gap:13px;}
+.g-item{break-inside:avoid;margin-bottom:13px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;}
+.g-ph{width:100%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;border-radius:14px;}
+.g-ov{position:absolute;inset:0;background:rgba(11,61,145,.65);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.g-item:hover .g-ov{opacity:1;}
+
+/* NOTICE */
+.n-layout{display:grid;grid-template-columns:1fr 310px;gap:32px;}
+.n-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--g1);cursor:pointer;transition:padding-left .2s;}
+.n-item:hover{padding-left:8px;}
+.n-date{flex-shrink:0;width:48px;text-align:center;}
+.n-day{font-family:var(--fd);font-size:1.5rem;font-weight:800;color:var(--p);line-height:1;}
+.n-mon{font-size:.62rem;font-weight:600;color:var(--g4);text-transform:uppercase;}
+.n-body{flex:1;min-width:0;}
+.n-tag{display:inline-block;padding:2px 9px;background:rgba(30,136,229,.1);color:var(--s);border-radius:50px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.n-title{font-weight:600;font-size:.85rem;color:var(--g8);line-height:1.4;margin-bottom:3px;}
+.n-ex{font-size:.73rem;color:var(--g4);}
+.n-dl{flex-shrink:0;display:flex;align-items:center;}
+.n-dl a{width:32px;height:32px;border-radius:8px;background:var(--g1);display:flex;align-items:center;justify-content:center;color:var(--g4);font-size:.82rem;transition:all .25s;}
+.n-dl a:hover{background:var(--p);color:#fff;}
+.n-side-search{display:flex;border-radius:12px;overflow:hidden;box-shadow:0 3px 16px rgba(0,0,0,.06);margin-bottom:18px;}
+.n-side-search input{flex:1;padding:12px 14px;border:none;font-family:var(--fb);font-size:.8rem;outline:none;color:var(--g8);min-width:0;}
+.n-side-search button{padding:12px 14px;background:var(--p);color:#fff;border:none;cursor:pointer;font-size:.85rem;}
+.n-cats{background:var(--ow);border-radius:14px;padding:20px;}
+.n-cats h4{font-weight:700;font-size:.86rem;color:var(--g8);margin-bottom:12px;}
+.n-cat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--g2);font-size:.78rem;color:var(--g6);cursor:pointer;transition:color .2s;}
+.n-cat:last-child{border:none;}
+.n-cat:hover{color:var(--p);}
+.n-cnt{background:var(--p);color:#fff;width:20px;height:20px;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* VERIFY */
+.v-card{max-width:640px;margin:0 auto;background:#fff;border-radius:26px;padding:clamp(26px,5vw,50px);box-shadow:0 22px 70px rgba(0,0,0,.09);text-align:center;}
+.v-icon{font-size:2.8rem;margin-bottom:14px;}
+.v-form{display:flex;border-radius:13px;overflow:hidden;box-shadow:0 4px 22px rgba(11,61,145,.1);margin:26px 0;}
+.v-form input{flex:1;padding:15px 18px;border:none;font-family:var(--fb);font-size:.88rem;outline:none;color:var(--g8);min-width:0;}
+.v-form button{padding:15px 22px;background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;font-weight:700;font-size:.82rem;cursor:pointer;font-family:var(--fb);white-space:nowrap;}
+.v-res{display:none;text-align:left;border:1px solid rgba(30,136,229,.2);border-radius:13px;padding:22px;background:rgba(30,136,229,.03);}
+.v-res.show{display:block;}
+.v-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:#e8f5e9;color:#2e7d32;border-radius:50px;font-size:.72rem;font-weight:700;margin-bottom:14px;}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.v-field label{font-size:.63rem;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:3px;}
+.v-field p{font-weight:600;color:var(--g8);font-size:.84rem;}
+
+/* FORM */
+.adm-card{max-width:760px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.09);}
+.adm-prog{padding:26px 28px;background:linear-gradient(135deg,var(--p),var(--s));}
+.prog-steps{display:flex;justify-content:space-between;position:relative;}
+.prog-steps::before{content:'';position:absolute;top:17px;left:0;right:0;height:2px;background:rgba(255,255,255,.15);}
+.p-step{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:1;}
+.p-circle{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;color:rgba(255,255,255,.5);transition:all .35s;}
+.p-step.active .p-circle{background:var(--a);color:#111;border-color:var(--a);}
+.p-step.done .p-circle{background:#4CAF50;color:#fff;border-color:#4CAF50;}
+.p-lbl{font-size:.58rem;color:rgba(255,255,255,.5);font-weight:600;white-space:nowrap;}
+.p-step.active .p-lbl{color:#fff;}
+.adm-body{padding:32px 28px;}
+.f-step{display:none;}
+.f-step.active{display:block;}
+.f-step-title{font-family:var(--fd);font-size:1.15rem;font-weight:700;color:var(--g8);margin-bottom:22px;}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:.68rem;font-weight:600;color:var(--g6);text-transform:uppercase;letter-spacing:.5px;}
+.fg input,.fg select{padding:11px 13px;border:1.5px solid var(--g2);border-radius:10px;font-family:var(--fb);font-size:.84rem;color:var(--g8);outline:none;transition:border-color .25s;background:#fff;width:100%;}
+.fg input:focus,.fg select:focus{border-color:var(--s);box-shadow:0 0 0 3px rgba(30,136,229,.07);}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.cs-btn{padding:11px 7px;border:2px solid var(--g2);border-radius:11px;background:#fff;cursor:pointer;font-size:.74rem;font-weight:600;color:var(--g6);transition:all .25s;font-family:var(--fb);}
+.cs-btn.sel{border-color:var(--p);background:rgba(11,61,145,.05);color:var(--p);}
+.upload-box{border:2px dashed var(--g2);border-radius:13px;padding:32px;text-align:center;cursor:pointer;transition:all .25s;background:var(--ow);}
+.upload-box:hover{border-color:var(--s);background:rgba(30,136,229,.03);}
+.f-nav{display:flex;justify-content:space-between;margin-top:26px;}
+.btn-prev{padding:10px 22px;border:2px solid var(--g2);background:#fff;color:var(--g6);border-radius:50px;font-weight:600;cursor:pointer;font-family:var(--fb);font-size:.8rem;transition:all .25s;}
+.btn-prev:hover{border-color:var(--p);color:var(--p);}
+.btn-next{padding:10px 26px;background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--fb);font-size:.8rem;transition:all .3s;}
+.btn-next:hover{box-shadow:0 7px 22px rgba(11,61,145,.36);transform:translateY(-1px);}
+
+/* CTA */
+.cta-wrap{padding:0 4% 84px;max-width:1300px;margin:0 auto;}
+.cta-box{background:linear-gradient(135deg,var(--p),var(--s));border-radius:26px;padding:clamp(32px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;overflow:hidden;position:relative;box-shadow:0 18px 56px rgba(11,61,145,.22);}
+.cta-box::before{content:'';position:absolute;top:-60%;right:-8%;width:min(380px,80vw);height:min(380px,80vw);background:rgba(255,255,255,.04);border-radius:50%;}
+.cta-txt h2{font-family:var(--fd);font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:800;color:#fff;margin-bottom:7px;}
+.cta-txt p{color:rgba(255,255,255,.72);font-size:.87rem;}
+
+/* FOOTER */
+#foot{background:var(--dark);padding:68px 4% 0;}
+.foot-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1.4fr;gap:32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.05);}
+.foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.foot-logo-ic{width:38px;height:38px;min-width:38px;background:linear-gradient(135deg,var(--p),var(--s));border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.foot-logo-ic svg{width:22px;height:22px;}
+.foot-brand{font-family:var(--fd);font-size:.87rem;font-weight:800;color:#fff;display:block;}
+.foot-sub{font-size:.58rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;display:block;}
+.foot-p{font-size:.76rem;color:rgba(255,255,255,.45);line-height:1.75;margin-bottom:18px;}
+.foot-soc{display:flex;gap:7px;}
+.foot-soc a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;transition:all .3s;}
+.foot-soc a:hover{background:var(--p);color:#fff;transform:translateY(-2px);}
+.foot-col h4{font-family:var(--fd);font-size:.82rem;font-weight:700;color:#fff;margin-bottom:14px;}
+.foot-col ul{list-style:none;}
+.foot-col ul li{margin-bottom:7px;}
+.foot-col ul li a{font-size:.75rem;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:5px;transition:color .2s;}
+.foot-col ul li a::before{content:'›';color:var(--a);}
+.foot-col ul li a:hover{color:#fff;}
+.foot-contact p{font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.6;margin-bottom:9px;display:flex;gap:7px;}
+.foot-contact p span{color:var(--a);flex-shrink:0;}
+.nl-form{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 3px 16px rgba(0,0,0,.26);}
+.nl-form input{flex:1;padding:11px 13px;background:rgba(255,255,255,.06);border:none;color:#fff;font-family:var(--fb);font-size:.75rem;outline:none;min-width:0;}
+.nl-form input::placeholder{color:rgba(255,255,255,.3);}
+.nl-form button{padding:11px 13px;background:linear-gradient(135deg,var(--p),var(--s));border:none;cursor:pointer;color:#fff;}
+.foot-btm{padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;}
+.foot-btm p{font-size:.73rem;color:rgba(255,255,255,.28);}
+.foot-btm a{color:var(--a);}
+
+/* FLOAT */
+.float-wa{position:fixed;bottom:80px;right:18px;z-index:5000;width:50px;height:50px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(37,211,102,.5);animation:fw 3s ease-in-out infinite;}
+@keyframes fw{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.float-wa svg{width:24px;height:24px;fill:#fff;}
+.btt{position:fixed;bottom:18px;right:18px;z-index:5000;width:42px;height:42px;background:linear-gradient(135deg,var(--p),var(--s));border:none;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 16px rgba(11,61,145,.32);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
+.btt.on{opacity:1;pointer-events:all;}
+.btt:hover{transform:translateY(-2px);}
+.btt svg{width:17px;height:17px;stroke:#fff;stroke-width:2.5;fill:none;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1080px){
+  .c-grid{grid-template-columns:repeat(2,1fr);}
+  .m-grid{grid-template-columns:repeat(2,1fr);}
+  .s-grid{grid-template-columns:repeat(2,1fr);}
+  .ach-grid{grid-template-columns:repeat(3,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr 1fr;row-gap:28px;}
+  .g-masonry{columns:3;}
+  .n-layout{grid-template-columns:1fr;}
+}
+@media(max-width:860px){
+  .nav-links,.nav-apply{display:none;}
+  .hbg{display:flex;}
+  .hero-inner{grid-template-columns:1fr;gap:28px;padding-top:20px;}
+  .h-visual{order:-1;}
+  .h-card-main{max-width:100%;}
+  .sc1{top:-14px;left:-10px;}
+  .sc2{top:-14px;right:-10px;}
+  .sc3{bottom:-14px;right:0;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:620px){
+  .sec{padding:60px 4%;}
+  #courses{padding-top:96px;}
+  .c-grid{grid-template-columns:1fr;}
+  .m-grid{grid-template-columns:repeat(2,1fr);}
+  .s-grid{grid-template-columns:1fr;}
+  .ach-grid{grid-template-columns:repeat(2,1fr);}
+  .g-masonry{columns:2;}
+  .foot-grid{grid-template-columns:1fr;}
+  .f-grid{grid-template-columns:1fr;}
+  .f-grid .fg.full{grid-column:1;}
+  .cs-grid{grid-template-columns:repeat(2,1fr);}
+  .v-grid{grid-template-columns:1fr;}
+  .cta-box{flex-direction:column;text-align:center;}
+  .h-btns{flex-direction:column;}
+  .btn-gold,.btn-outline,.btn-wa{justify-content:center;width:100%;}
+  .h-title{font-size:1.85rem;}
+  .p-lbl{display:none;}
+  .adm-body{padding:22px 18px;}
+  .adm-prog{padding:20px 18px;}
+  .foot-btm{flex-direction:column;text-align:center;}
+  .c-hdr{flex-direction:column;align-items:flex-start;}
+  .sec-head{margin-bottom:36px;}
+}
+@media(max-width:400px){
+  .m-grid{grid-template-columns:1fr;}
+  .g-masonry{columns:1;}
+  .h-title{font-size:1.7rem;}
+  .v-form{flex-direction:column;}
+  .v-form input{border-radius:11px 11px 0 0;}
+  .v-form button{border-radius:0 0 11px 11px;}
+  .ach-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-glow"></div>
+  <div class="ld-box" id="ldBox">
+    <div class="ld-icon">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 4L44 18V46H6V18L25 4Z" stroke="white" stroke-width="2.5"/>
+        <path d="M15 46V29L25 23L35 29V46" stroke="white" stroke-width="2.5"/>
+        <circle cx="25" cy="14" r="4" fill="white"/>
+        <line x1="19" y1="9" x2="31" y2="9" stroke="#FFC107" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ld-brand">NARSINGDI <span>CADER CARE</span></div>
+    <div class="ld-tag">Your Dream, Our Direction</div>
+    <div class="ld-bar"><div class="ld-fill" id="ldFill"></div></div>
+  </div>
+</div>
+
+<!-- MOBILE DRAWER -->
+<div id="drawer">
+  <button class="drw-close" onclick="closeDrawer()">✕</button>
+  <a href="#home" onclick="closeDrawer()">Home</a>
+  <a href="#courses" onclick="closeDrawer()">Courses</a>
+  <a href="#mentors" onclick="closeDrawer()">Mentors</a>
+  <a href="#success" onclick="closeDrawer()">Success Stories</a>
+  <a href="#gallery" onclick="closeDrawer()">Gallery</a>
+  <a href="#notice" onclick="closeDrawer()">Notice</a>
+  <a href="#admission" onclick="closeDrawer()">Admission</a>
+  <a href="#foot" onclick="closeDrawer()">Contact</a>
+  <a href="#admission" class="drw-apply" onclick="closeDrawer()">Apply Now 🚀</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav" class="hero-nav">
+  <div class="nav-w">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-ic">
+        <svg viewBox="0 0 50 50" fill="none"><path d="M25 4L44 18V46H6V18L25 4Z" stroke="white" stroke-width="2.5"/><path d="M15 46V29L25 23L35 29V46" stroke="white" stroke-width="2.5"/><circle cx="25" cy="14" r="4" fill="white"/></svg>
+      </div>
+      <div class="nav-logo-txt">
+        <span class="b1">Narsingdi Cader Care</span>
+        <span class="b2">Your Dream, Our Direction</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#success">Success</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#notice">Notice</a>
+      <a href="#admission">Admission</a>
+      <a href="#foot">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <a href="#admission" class="nav-apply">Apply Now →</a>
+      <button class="hbg" onclick="openDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+<div id="hero">
+  <div class="hero-bg1"></div>
+  <div class="hero-bg2"></div>
+  <div class="hero-inner">
+    <div class="h-left">
+      <div class="h-badge"><span class="dot"></span> 🏆 Narsingdi's Leading Coaching</div>
+      <h1 class="h-title">Your Dream,<br><span class="grad">Our Direction</span></h1>
+      <p class="h-desc">We are committed to helping thousands of students achieve their dreams through expert mentorship, structured guidance, and quality education since 2014.</p>
+      <div class="h-btns">
+        <a href="#admission" class="btn-gold">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Apply Now
+        </a>
+        <a href="#courses" class="btn-outline">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.3L7 14.2 2 9.3l7-1z"/></svg>
+          Explore Courses
+        </a>
+        <a href="https://wa.me/8801518531329" class="btn-wa" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="h-visual">
+      <div class="h-card-main">
+        <div class="si">🏛️</div>
+        <div class="sn">Narsingdi Cader Care</div>
+        <div class="ss">375/14, A, Salma Tower, Narsingdi</div>
+        <div class="h-tags-row">
+          <span class="h-tag-pill">🩺 Medical</span>
+          <span class="h-tag-pill">🛡️ Cadet</span>
+          <span class="h-tag-pill">🎓 Varsity</span>
+          <span class="h-tag-pill gold">📖 HSC/SSC</span>
+        </div>
+      </div>
+      <div class="sc sc1"><div class="sn2">5000+</div><div class="sl">Students</div></div>
+      <div class="sc sc2"><div class="sn2">2000+</div><div class="sl">Admissions</div></div>
+      <div class="sc sc3"><div class="sn2">10+</div><div class="sl">Years</div></div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stats-grid rv">
+      <div class="sg-item"><div class="sg-em">🎓</div><div class="sg-num" data-count="5000">0</div><div class="sg-lbl">Happy Students</div><div class="sg-sub">Guided with care</div></div>
+      <div class="sg-item"><div class="sg-em">🏆</div><div class="sg-num" data-count="2000">0</div><div class="sg-lbl">Admissions</div><div class="sg-sub">Medical, Cadet & Varsity</div></div>
+      <div class="sg-item"><div class="sg-em">👨‍🏫</div><div class="sg-num" data-count="100">0</div><div class="sg-lbl">Expert Mentors</div><div class="sg-sub">Dedicated specialists</div></div>
+      <div class="sg-item"><div class="sg-em">⭐</div><div class="sg-num" data-count="10">0</div><div class="sg-lbl">Years Excellence</div><div class="sg-sub">Trusted since 2014</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="sec">
+<div class="sec-inner">
+  <div class="c-hdr">
+    <div>
+      <div class="eyebrow rv">Our Courses</div>
+      <h2 class="sec-title rv">Courses We <span class="bl">Offer</span></h2>
+      <p class="sec-desc rv" style="margin:0;max-width:none;">Expert-led batches with structured syllabus and guaranteed results.</p>
+    </div>
+    <a href="#" class="btn-viewall rv">View All →</a>
+  </div>
+  <div class="c-grid">
+    <div class="c-card rv"><div class="c-icon">🩺</div><div class="c-name">Medical Admission</div><p class="c-desc">Comprehensive MBBS, BDS & other medical admission preparation with structured mock tests.</p><div class="c-meta"><span>⏱ 12 Months</span><span>📚 800+ MCQs</span></div><div class="c-fee">৳ 8,500 <small>/month</small></div><a href="#admission" class="btn-apply">Apply Now →</a></div>
+    <div class="c-card cc2 rv" style="transition-delay:.07s"><div class="c-icon">🏥</div><div class="c-name">Nursing Admission</div><p class="c-desc">Specialized preparation for Govt. Nursing admission with subject-wise expert guidance.</p><div class="c-meta"><span>⏱ 8 Months</span><span>📚 500+ MCQs</span></div><div class="c-fee">৳ 6,000 <small>/month</small></div><a href="#admission" class="btn-apply">Apply Now →</a></div>
+    <div class="c-card cc3 rv" style="transition-delay:.12s"><div class="c-icon">🎓</div><div class="c-name">University Admission</div><p class="c-desc">DU, CUET, RUET, BUET focused preparation with dedicated subject experts and full-length tests.</p><div class="c-meta"><span>⏱ 10 Months</span><span>📚 1000+ MCQs</span></div><div class="c-fee">৳ 7,500 <small>/month</small></div><a href="#admission" class="btn-apply">Apply Now →</a></div>
+    <div class="c-card cc4 rv" style="transition-delay:.17s"><div class="c-icon">🛡️</div><div class="c-name">Cadet Admission</div><p class="c-desc">Defence Cadet, Police, Ansar & other cadet preparation with physical & written training modules.</p><div class="c-meta"><span>⏱ 6 Months</span><span>📚 Full Syllabus</span></div><div class="c-fee">৳ 5,500 <small>/month</small></div><a href="#admission" class="btn-apply">Apply Now →</a></div>
+    <div class="c-card cc5 rv" style="transition-delay:.22s"><div class="c-icon">📖</div><div class="c-name">HSC Batch</div><p class="c-desc">Academic to Admission guidance for HSC students. Concept-based learning with weekly test series.</p><div class="c-meta"><span>⏱ 24 Months</span><span>📚 Full Board</span></div><div class="c-fee">৳ 4,500 <small>/month</small></div><a href="#admission" class="btn-apply">Apply Now →</a></div>
+    <div class="c-card cc6 rv" style="transition-delay:.27s"><div class="c-icon">📝</div><div class="c-name">SSC Batch</div><p class="c-desc">Strong foundation program for SSC students with regular assessments and board-focused preparation.</p><div class="c-meta"><span>⏱ 18 Months</span><span>📚 Board Focus</span></div><div class="c-fee">৳ 3,500 <small>/month</small></div><a href="#admission" class="btn-apply">Apply Now →</a></div>
+  </div>
+</div>
+</section>
+
+<!-- MENTORS -->
+<section id="mentors" class="sec" style="background:#fff;">
+<div class="sec-inner">
+  <div class="sec-head rv">
+    <div class="eyebrow">Our Mentors</div>
+    <h2 class="sec-title">Meet Our <span class="bl">Dedicated</span> Mentors</h2>
+    <p class="sec-desc">Our experienced mentors guide you with personalised attention and proven strategies.</p>
+  </div>
+  <div class="m-grid">
+    <div class="m-card rv"><div class="m-av">MH</div><div class="m-name">Dr. Mahmudul Hasan</div><div class="m-role">Academic Director</div><div class="m-exp">10+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.08s"><div class="m-av" style="background:linear-gradient(135deg,#1565C0,#1E88E5)">TA</div><div class="m-name">Engr. Tanvir Ahmed</div><div class="m-role">Admission Mentor</div><div class="m-exp">8+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.14s"><div class="m-av" style="background:linear-gradient(135deg,#4CAF50,#81C784)">AS</div><div class="m-name">Abu Sayed</div><div class="m-role">Cadet Mentor</div><div class="m-exp">7+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.2s"><div class="m-av" style="background:linear-gradient(135deg,#9C27B0,#CE93D8)">HB</div><div class="m-name">Hasan Al Banna</div><div class="m-role">Academic Mentor</div><div class="m-exp">6+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.26s"><div class="m-av" style="background:linear-gradient(135deg,#FF5722,#FFAB91)">RK</div><div class="m-name">Rafiqul Karim</div><div class="m-role">Science Mentor</div><div class="m-exp">9+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.32s"><div class="m-av" style="background:linear-gradient(135deg,#00BCD4,#80DEEA)">NA</div><div class="m-name">Nasrin Akter</div><div class="m-role">Biology Expert</div><div class="m-exp">5+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.36s"><div class="m-av" style="background:linear-gradient(135deg,#FF8F00,#FFD54F)">MI</div><div class="m-name">Md. Imran Hossain</div><div class="m-role">Math & Physics</div><div class="m-exp">7+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+    <div class="m-card rv" style="transition-delay:.42s"><div class="m-av" style="background:linear-gradient(135deg,#E91E63,#F48FB1)">SR</div><div class="m-name">Sumaiya Rahman</div><div class="m-role">English Mentor</div><div class="m-exp">6+ Years Experience</div><div class="m-soc"><a href="#">f</a><a href="#">in</a></div></div>
+  </div>
+</div>
+</section>
+
+<!-- SUCCESS -->
+<section id="success" class="sec" style="background:var(--ow);">
+<div class="sec-inner">
+  <div class="sec-head rv">
+    <div class="eyebrow">Success Stories</div>
+    <h2 class="sec-title">We Take Pride in <span class="ac">Their Success</span></h2>
+    <p class="sec-desc">Thousands of students turned their dreams into reality with NCC's expert guidance.</p>
+  </div>
+  <div class="s-grid">
+    <div class="s-card rv"><div class="s-head"><div class="s-av">FA</div><div class="s-info"><div class="sn">Mst. Farjana Akter</div><div class="su">MBBS, Dhaka Medical College</div></div></div><div class="s-stars">★★★★★</div><p class="s-q">NCC has played a vital role in my success. Their guidance and structured test series are truly amazing.</p></div>
+    <div class="s-card rv" style="transition-delay:.08s"><div class="s-head"><div class="s-av" style="background:linear-gradient(135deg,#1565C0,#1E88E5)">RH</div><div class="s-info"><div class="sn">Rifat Hasan</div><div class="su">DU, Engineering</div></div></div><div class="s-stars">★★★★★</div><p class="s-q">The teachers are so helpful and the study environment is perfect for achieving dreams. Highly recommended.</p></div>
+    <div class="s-card rv" style="transition-delay:.14s"><div class="s-head"><div class="s-av" style="background:linear-gradient(135deg,#4CAF50,#81C784)">SA</div><div class="s-info"><div class="sn">Sakib Ahmed</div><div class="su">Bangladesh Army Cadet College</div></div></div><div class="s-stars">★★★★★</div><p class="s-q">Best platform for cadet preparation. The physical and written training modules are top-notch.</p></div>
+    <div class="s-card rv" style="transition-delay:.2s"><div class="s-head"><div class="s-av" style="background:linear-gradient(135deg,#9C27B0,#CE93D8)">NJ</div><div class="s-info"><div class="sn">Nusrat Jahan</div><div class="su">KUET</div></div></div><div class="s-stars">★★★★★</div><p class="s-q">Thanks to NCC for helping me get admitted to my dream university. Mentors were always patient and helpful.</p></div>
+    <div class="s-card rv" style="transition-delay:.26s"><div class="s-head"><div class="s-av" style="background:linear-gradient(135deg,#FF5722,#FFAB91)">KI</div><div class="s-info"><div class="sn">Kawsar Islam</div><div class="su">Sir Salimullah Medical College</div></div></div><div class="s-stars">★★★★★</div><p class="s-q">The mock tests and question banks are exceptional. I scored much higher than expected because of NCC.</p></div>
+    <div class="s-card rv" style="transition-delay:.32s"><div class="s-head"><div class="s-av" style="background:linear-gradient(135deg,#00BCD4,#80DEEA)">TM</div><div class="s-info"><div class="sn">Tasnia Mehzabin</div><div class="su">Dhaka Nursing College</div></div></div><div class="s-stars">★★★★★</div><p class="s-q">NCC's nursing batch is excellent. The teachers helped me every step of the way. Proud NCC student!</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="ach">
+<div class="ach-grid">
+  <div class="ach-item rv"><span class="ach-em">🎓</span><span class="ach-num" data-count="5000">0</span><span class="ach-suf">+</span><div class="ach-lbl">Students</div></div>
+  <div class="ach-item rv" style="transition-delay:.08s"><span class="ach-em">🏆</span><span class="ach-num" data-count="2000">0</span><span class="ach-suf">+</span><div class="ach-lbl">Admissions</div></div>
+  <div class="ach-item rv" style="transition-delay:.14s"><span class="ach-em">👨‍🏫</span><span class="ach-num" data-count="100">0</span><span class="ach-suf">+</span><div class="ach-lbl">Mentors</div></div>
+  <div class="ach-item rv" style="transition-delay:.2s"><span class="ach-em">📈</span><span class="ach-num" data-count="98">0</span><span class="ach-suf">%</span><div class="ach-lbl">Success Rate</div></div>
+  <div class="ach-item rv" style="transition-delay:.26s"><span class="ach-em">🤝</span><span class="ach-num" data-count="25">0</span><span class="ach-suf">+</span><div class="ach-lbl">Partners</div></div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec" style="background:#fff;">
+<div class="sec-inner">
+  <div class="sec-head rv">
+    <div class="eyebrow">Gallery</div>
+    <h2 class="sec-title">Campus & <span class="bl">Events</span></h2>
+    <p class="sec-desc">A glimpse into the vibrant learning environment at Narsingdi Cader Care.</p>
+  </div>
+  <div class="g-filters rv">
+    <button class="on" onclick="gFilter(this,'all')">All</button>
+    <button onclick="gFilter(this,'campus')">Campus</button>
+    <button onclick="gFilter(this,'results')">Results</button>
+    <button onclick="gFilter(this,'events')">Events</button>
+    <button onclick="gFilter(this,'students')">Students</button>
+  </div>
+  <div class="g-masonry">
+    <div class="g-item rv" data-cat="campus"><div class="g-ph" style="padding-bottom:65%;background:linear-gradient(135deg,#0B3D91,#1E88E5);">🏛️</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="results"><div class="g-ph" style="padding-bottom:90%;background:linear-gradient(135deg,#FFC107,#FF8F00);">🏆</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="events"><div class="g-ph" style="padding-bottom:70%;background:linear-gradient(135deg,#4CAF50,#81C784);">🎉</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="students"><div class="g-ph" style="padding-bottom:85%;background:linear-gradient(135deg,#9C27B0,#CE93D8);">👨‍🎓</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="campus"><div class="g-ph" style="padding-bottom:60%;background:linear-gradient(135deg,#00BCD4,#80DEEA);">🏫</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="results"><div class="g-ph" style="padding-bottom:95%;background:linear-gradient(135deg,#FF5722,#FFAB91);">📊</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="events"><div class="g-ph" style="padding-bottom:74%;background:linear-gradient(135deg,#E91E63,#F48FB1);">🎊</div><div class="g-ov">🔍</div></div>
+    <div class="g-item rv" data-cat="students"><div class="g-ph" style="padding-bottom:86%;background:linear-gradient(135deg,#8D6E63,#BCAAA4);">📚</div><div class="g-ov">🔍</div></div>
+  </div>
+</div>
+</section>
+
+<!-- NOTICE -->
+<section id="notice" class="sec" style="background:var(--ow);">
+<div class="sec-inner">
+  <div class="sec-head rv">
+    <div class="eyebrow">Notice Board</div>
+    <h2 class="sec-title">Latest <span class="bl">Notices</span></h2>
+  </div>
+  <div class="n-layout">
+    <div>
+      <div class="n-item rv"><div class="n-date"><div class="n-day">15</div><div class="n-mon">Jul</div></div><div class="n-body"><div class="n-tag">Admission</div><div class="n-title">Medical Admission Batch 2025 — Registration Open</div><div class="n-ex">Applications now being accepted for the upcoming batch starting August 1st.</div></div><div class="n-dl"><a href="#">⬇</a></div></div>
+      <div class="n-item rv" style="transition-delay:.06s"><div class="n-date"><div class="n-day">10</div><div class="n-mon">Jul</div></div><div class="n-body"><div class="n-tag">Exam</div><div class="n-title">Mock Test Schedule — August 2025</div><div class="n-ex">Full schedule for all ongoing batches released. Download PDF for details.</div></div><div class="n-dl"><a href="#">⬇</a></div></div>
+      <div class="n-item rv" style="transition-delay:.1s"><div class="n-date"><div class="n-day">05</div><div class="n-mon">Jul</div></div><div class="n-body"><div class="n-tag">Result</div><div class="n-title">HSC 2025 Result — Congratulations to Our Students!</div><div class="n-ex">NCC students achieved outstanding GPA-5 results across all groups.</div></div><div class="n-dl"><a href="#">⬇</a></div></div>
+      <div class="n-item rv" style="transition-delay:.14s"><div class="n-date"><div class="n-day">28</div><div class="n-mon">Jun</div></div><div class="n-body"><div class="n-tag">Event</div><div class="n-title">Cadet Interview Preparation Workshop</div><div class="n-ex">Special workshop with former BMA trainers for cadet interview preparation.</div></div><div class="n-dl"><a href="#">⬇</a></div></div>
+      <div class="n-item rv" style="transition-delay:.18s"><div class="n-date"><div class="n-day">20</div><div class="n-mon">Jun</div></div><div class="n-body"><div class="n-tag">Holiday</div><div class="n-title">Eid Holiday — Classes Resume July 3rd</div><div class="n-ex">All classes suspended during Eid. Regular classes resume from 3rd July 2025.</div></div><div class="n-dl"><a href="#">⬇</a></div></div>
+    </div>
+    <div class="rv" style="transition-delay:.1s;">
+      <div class="n-side-search"><input type="text" placeholder="Search notices..."><button>🔍</button></div>
+      <div class="n-cats">
+        <h4>Categories</h4>
+        <div class="n-cat">Admission Notices<span class="n-cnt">8</span></div>
+        <div class="n-cat">Exam & Results<span class="n-cnt">12</span></div>
+        <div class="n-cat">Events<span class="n-cnt">5</span></div>
+        <div class="n-cat">Holiday<span class="n-cnt">4</span></div>
+        <div class="n-cat">Fee & Payment<span class="n-cnt">3</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VERIFY -->
+<section id="verify" class="sec" style="background:linear-gradient(135deg,#EEF4FF,var(--ow));">
+<div class="sec-inner">
+  <div class="v-card rv">
+    <div class="v-icon">🎓</div>
+    <div class="eyebrow" style="justify-content:center;">Certificate Verification</div>
+    <h2 class="sec-title">Verify Your <span class="bl">Certificate</span></h2>
+    <p style="font-size:.83rem;color:var(--g4);margin-top:8px;">Try demo ID: <strong>NCC-2024-001234</strong></p>
+    <div class="v-form">
+      <input type="text" id="certInput" placeholder="Enter Certificate ID e.g. NCC-2024-001234">
+      <button onclick="verifyCert()">Verify →</button>
+    </div>
+    <div class="v-res" id="vRes">
+      <div class="v-badge">✅ Verified Certificate</div>
+      <div class="v-grid">
+        <div class="v-field"><label>Student Name</label><p id="vn">—</p></div>
+        <div class="v-field"><label>Course</label><p id="vc">—</p></div>
+        <div class="v-field"><label>Issue Date</label><p id="vd">—</p></div>
+        <div class="v-field"><label>Status</label><p style="color:#2e7d32;font-weight:700;">Active ✓</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="sec">
+<div class="sec-inner">
+  <div class="sec-head rv">
+    <div class="eyebrow">Online Admission</div>
+    <h2 class="sec-title">Apply <span class="bl">Online</span></h2>
+    <p class="sec-desc">Complete your admission from home. Our team will contact you within 24 hours.</p>
+  </div>
+  <div class="adm-card rv">
+    <div class="adm-prog">
+      <div class="prog-steps">
+        <div class="p-step active" data-s="1"><div class="p-circle">1</div><div class="p-lbl">Personal</div></div>
+        <div class="p-step" data-s="2"><div class="p-circle">2</div><div class="p-lbl">Academic</div></div>
+        <div class="p-step" data-s="3"><div class="p-circle">3</div><div class="p-lbl">Course</div></div>
+        <div class="p-step" data-s="4"><div class="p-circle">4</div><div class="p-lbl">Guardian</div></div>
+        <div class="p-step" data-s="5"><div class="p-circle">5</div><div class="p-lbl">Payment</div></div>
+        <div class="p-step" data-s="6"><div class="p-circle">6</div><div class="p-lbl">Submit</div></div>
+      </div>
+    </div>
+    <div class="adm-body">
+      <div class="f-step active" id="fs1">
+        <div class="f-step-title">Personal Information</div>
+        <div class="f-grid">
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+          <div class="fg"><label>Date of Birth</label><input type="date"></div>
+          <div class="fg"><label>Gender</label><select><option>Select Gender</option><option>Male</option><option>Female</option></select></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="01XXXXXXXXX"></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+          <div class="fg"><label>NID / Birth Cert No.</label><input type="text" placeholder="ID number"></div>
+          <div class="fg full"><label>Current Address</label><input type="text" placeholder="Full address with area, district"></div>
+        </div>
+        <div class="f-nav"><div></div><button class="btn-next" onclick="goStep(2)">Next: Academic →</button></div>
+      </div>
+      <div class="f-step" id="fs2">
+        <div class="f-step-title">Academic Information</div>
+        <div class="f-grid">
+          <div class="fg"><label>Last Exam</label><select><option>Select Exam</option><option>SSC</option><option>HSC</option><option>O Level</option><option>A Level</option></select></div>
+          <div class="fg"><label>Year of Passing</label><input type="text" placeholder="e.g. 2024"></div>
+          <div class="fg"><label>Board</label><select><option>Select Board</option><option>Dhaka</option><option>Chittagong</option><option>Rajshahi</option><option>Sylhet</option><option>Comilla</option></select></div>
+          <div class="fg"><label>GPA</label><input type="text" placeholder="e.g. 5.00"></div>
+          <div class="fg"><label>Group</label><select><option>Select Group</option><option>Science</option><option>Commerce</option><option>Humanities</option></select></div>
+          <div class="fg"><label>Institution Name</label><input type="text" placeholder="School / College name"></div>
+        </div>
+        <div class="f-nav"><button class="btn-prev" onclick="goStep(1)">← Back</button><button class="btn-next" onclick="goStep(3)">Next: Course →</button></div>
+      </div>
+      <div class="f-step" id="fs3">
+        <div class="f-step-title">Select Your Course</div>
+        <div class="cs-grid">
+          <div class="cs-btn" onclick="selCourse(this)">🩺 Medical</div>
+          <div class="cs-btn" onclick="selCourse(this)">🏥 Nursing</div>
+          <div class="cs-btn" onclick="selCourse(this)">🎓 University</div>
+          <div class="cs-btn" onclick="selCourse(this)">🛡️ Cadet</div>
+          <div class="cs-btn" onclick="selCourse(this)">📖 HSC Batch</div>
+          <div class="cs-btn" onclick="selCourse(this)">📝 SSC Batch</div>
+        </div>
+        <div class="f-nav" style="margin-top:24px;"><button class="btn-prev" onclick="goStep(2)">← Back</button><button class="btn-next" onclick="goStep(4)">Next: Guardian →</button></div>
+      </div>
+      <div class="f-step" id="fs4">
+        <div class="f-step-title">Guardian Information</div>
+        <div class="f-grid">
+          <div class="fg"><label>Father's Name</label><input type="text" placeholder="Father's full name"></div>
+          <div class="fg"><label>Mother's Name</label><input type="text" placeholder="Mother's full name"></div>
+          <div class="fg"><label>Guardian's Phone</label><input type="tel" placeholder="01XXXXXXXXX"></div>
+          <div class="fg"><label>Occupation</label><input type="text" placeholder="Occupation"></div>
+          <div class="fg full"><label>Guardian's Address</label><input type="text" placeholder="Full address"></div>
+        </div>
+        <div class="f-nav"><button class="btn-prev" onclick="goStep(3)">← Back</button><button class="btn-next" onclick="goStep(5)">Next: Payment →</button></div>
+      </div>
+      <div class="f-step" id="fs5">
+        <div class="f-step-title">Payment Screenshot</div>
+        <p style="font-size:.82rem;color:var(--g6);margin-bottom:20px;line-height:1.7;">Send <strong>৳ 500</strong> registration fee via bKash / Nagad / Rocket to <strong>01518-531329</strong> and upload the screenshot.</p>
+        <div class="upload-box" onclick="document.getElementById('payFile').click()">
+          <div style="font-size:2.2rem;margin-bottom:8px;">📤</div>
+          <div style="font-weight:600;color:var(--g6);font-size:.85rem;">Click to upload payment screenshot</div>
+          <div style="font-size:.7rem;color:var(--g4);margin-top:3px;">PNG, JPG up to 5MB</div>
+          <input type="file" id="payFile" accept="image/*" style="display:none">
+        </div>
+        <div class="f-nav" style="margin-top:20px;"><button class="btn-prev" onclick="goStep(4)">← Back</button><button class="btn-next" onclick="goStep(6)">Next: Review →</button></div>
+      </div>
+      <div class="f-step" id="fs6">
+        <div class="f-step-title">Review & Submit</div>
+        <div style="background:var(--ow);border-radius:14px;padding:24px;text-align:center;margin-bottom:22px;">
+          <div style="font-size:2.2rem;margin-bottom:10px;">✅</div>
+          <h3 style="font-family:var(--fd);font-size:1.05rem;color:var(--g8);margin-bottom:7px;">Ready to Submit!</h3>
+          <p style="font-size:.82rem;color:var(--g6);line-height:1.7;">Our team will contact you within 24 hours to confirm your admission.</p>
+        </div>
+        <label style="display:flex;align-items:center;gap:9px;font-size:.8rem;color:var(--g6);cursor:pointer;margin-bottom:20px;">
+          <input type="checkbox" id="agree" style="width:15px;height:15px;">
+          I agree to the <a href="#" style="color:var(--p);">Terms & Conditions</a> of Narsingdi Cader Care
+        </label>
+        <div class="f-nav"><button class="btn-prev" onclick="goStep(5)">← Back</button><button class="btn-next" onclick="submitForm()" style="background:linear-gradient(135deg,#4CAF50,#66BB6A);">Submit Application 🚀</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-box rv">
+    <div class="cta-txt">
+      <h2>Ready to Start Your Journey with NCC?</h2>
+      <p>Join thousands of successful students and make your dream come true.</p>
+    </div>
+    <a href="#admission" class="btn-gold" style="flex-shrink:0;white-space:nowrap;">Online Admission →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo">
+        <div class="foot-logo-ic"><svg viewBox="0 0 50 50" fill="none"><path d="M25 4L44 18V46H6V18L25 4Z" stroke="white" stroke-width="2.5"/><path d="M15 46V29L25 23L35 29V46" stroke="white" stroke-width="2.5"/><circle cx="25" cy="14" r="4" fill="white"/></svg></div>
+        <div><span class="foot-brand">Narsingdi Cader Care</span><span class="foot-sub">Your Dream, Our Direction</span></div>
+      </div>
+      <p class="foot-p">Committed to building your dream career with the best guidance, mentorship and support since 2014. Trusted by 5000+ students.</p>
+      <div class="foot-soc"><a href="#">f</a><a href="#">▶</a><a href="#">◉</a><a href="#">♪</a></div>
+    </div>
+    <div class="foot-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li><li><a href="#mentors">Mentors</a></li>
+        <li><a href="#success">Success Stories</a></li><li><a href="#gallery">Gallery</a></li>
+        <li><a href="#notice">Notice</a></li><li><a href="#foot">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Popular Courses</h4>
+      <ul>
+        <li><a href="#courses">Medical Admission</a></li><li><a href="#courses">Nursing Admission</a></li>
+        <li><a href="#courses">Cadet Admission</a></li><li><a href="#courses">University Admission</a></li>
+        <li><a href="#courses">HSC Batch</a></li><li><a href="#courses">SSC Batch</a></li>
+      </ul>
+    </div>
+    <div class="foot-col foot-contact">
+      <h4>Contact Us</h4>
+      <p><span>📍</span>375/14, A, Salma Tower, Beside NKM High School, Velanaigor, Narsingdi.</p>
+      <p><span>📞</span>01518969058, 01922594042</p>
+      <p><span>✉️</span>narsingdicadercare@gmail.com</p>
+      <p><span>🕐</span>Sat–Thu: 8 AM – 8 PM</p>
+    </div>
+    <div class="foot-col">
+      <h4>Newsletter</h4>
+      <p class="foot-p">Get latest updates and notices from Narsingdi Cader Care.</p>
+      <div class="nl-form"><input type="email" placeholder="Enter your email"><button>→</button></div>
+    </div>
+  </div>
+  <div class="foot-btm">
+    <p>© 2025 Narsingdi Cader Care. All Rights Reserved.</p>
+    <p>Design by <a href="https://theanayet.top" target="_blank">The-Anayet</a> ❤️</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801518531329" class="float-wa" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+// LOADER
+(function(){
+  document.body.style.overflow='hidden';
+  const loader=document.getElementById('loader');
+  const box=document.getElementById('ldBox');
+  const fill=document.getElementById('ldFill');
+  setTimeout(()=>box.classList.add('show'),300);
+  let w=0;
+  const t=setInterval(()=>{w=Math.min(w+1.8,100);fill.style.width=w+'%';if(w>=100)clearInterval(t);},30);
+  setTimeout(()=>{
+    loader.classList.add('hide');
+    setTimeout(()=>{loader.remove();document.body.style.overflow='';},800);
+  },2400);
+})();
+
+// NAV
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(y>60){nav.classList.remove('hero-nav');nav.classList.add('solid');}
+  else{nav.classList.add('hero-nav');nav.classList.remove('solid');}
+  document.getElementById('btt').classList.toggle('on',y>400);
+},{passive:true});
+
+// DRAWER
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.body.style.overflow='hidden';}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('drawer').addEventListener('click',e=>{if(e.target===document.getElementById('drawer'))closeDrawer();});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-64,behavior:'smooth'});}
+  });
+});
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:0.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// COUNTER
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const target=+e.target.dataset.count;let v=0;const step=target/60;
+      const t=setInterval(()=>{v=Math.min(v+step,target);e.target.textContent=Math.floor(v).toLocaleString();if(v>=target)clearInterval(t);},16);
+      cObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+// GALLERY FILTER
+function gFilter(btn,cat){
+  document.querySelectorAll('.g-filters button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.g-item').forEach(i=>{i.style.display=(cat==='all'||i.dataset.cat===cat)?'':'none';});
+}
+
+// CERT VERIFY
+function verifyCert(){
+  const id=document.getElementById('certInput').value.trim().toUpperCase();
+  const db={'NCC-2024-001234':{n:'Farjana Akter',c:'Medical Admission',d:'15 March 2024'},'NCC-2024-005678':{n:'Rifat Hasan',c:'University Admission',d:'20 May 2024'}};
+  const res=document.getElementById('vRes');
+  const r=db[id];
+  if(r){document.getElementById('vn').textContent=r.n;document.getElementById('vc').textContent=r.c;document.getElementById('vd').textContent=r.d;res.classList.add('show');}
+  else{res.classList.remove('show');alert('Certificate not found. Please check the ID.');}
+}
+
+// MULTI-STEP FORM
+function goStep(n){
+  document.querySelectorAll('.f-step').forEach((s,i)=>s.classList.toggle('active',i===n-1));
+  document.querySelectorAll('.p-step').forEach((s,i)=>{s.classList.toggle('active',i===n-1);s.classList.toggle('done',i<n-1);});
+  document.getElementById('admission').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function selCourse(el){document.querySelectorAll('.cs-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
+function submitForm(){
+  if(!document.getElementById('agree').checked){alert('Please agree to Terms & Conditions.');return;}
+  alert('Application submitted!\n\nOur team will contact you within 24 hours.\n\nThank you for choosing Narsingdi Cader Care!');
+  goStep(1);
+}
+
+// RIPPLE
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.btn-gold,.btn-outline,.btn-wa,.btn-apply,.btn-next,.nav-apply');
+  if(!btn)return;
+  const r=document.createElement('span');
+  const rect=btn.getBoundingClientRect();
+  const sz=Math.max(rect.width,rect.height)*2;
+  Object.assign(r.style,{position:'absolute',pointerEvents:'none',borderRadius:'50%',background:'rgba(255,255,255,.25)',width:sz+'px',height:sz+'px',left:(e.clientX-rect.left-sz/2)+'px',top:(e.clientY-rect.top-sz/2)+'px',transform:'scale(0)',animation:'rpl .5s ease-out forwards',zIndex:'99'});
+  if(getComputedStyle(btn).position==='static')btn.style.position='relative';
+  btn.style.overflow='hidden';btn.appendChild(r);setTimeout(()=>r.remove(),520);
+},{passive:true});
+const s=document.createElement('style');s.textContent='@keyframes rpl{to{transform:scale(1);opacity:0}}';document.head.appendChild(s);
+</script>
+</body>
+</html>
